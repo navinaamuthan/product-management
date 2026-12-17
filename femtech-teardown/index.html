@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tracked: The Business of Your Cycle | Navina Ganapathy Amuthan</title>
+<meta name="description" content="A privacy and ethics teardown of ten female health and period-tracking apps, benchmarked against their FTC, state, and GDPR regulatory record. By Navina Ganapathy Amuthan." />
+<meta property="og:title" content="Tracked: The Business of Your Cycle" />
+<meta property="og:description" content="Ten apps. Three federal enforcement actions. The regulatory gap that makes intimate health data a commodity." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#F7F4EF; --ink:#181C22; --navy:#111826; --rust:#A83A2C; --rust-deep:#6E2217;
+  --beige:#EDE6D8; --sand:#DDD3C1; --muted:#5B6270; --good:#2F7A4F; --warn:#9A6A12; --bad:#A83A2C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.display{font-family:'Playfair Display',Georgia,serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:80px 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--rust);margin-bottom:14px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4.2vw,42px);line-height:1.1;letter-spacing:-.01em;margin-bottom:24px;max-width:760px}
+h3{font-family:'Playfair Display',serif;font-size:21px;margin-bottom:8px;line-height:1.3}
+p{margin-bottom:14px}
+p.lede{font-size:18px;color:#333c48;max-width:720px}
+.max{max-width:760px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:#fff;border:1px solid var(--sand);border-radius:16px;padding:24px;box-shadow:0 6px 26px -14px rgba(17,24,38,.14)}
+.label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.big{font-family:'Playfair Display',serif;font-size:36px;color:var(--rust);line-height:1}
+.rule{border:none;border-top:1px solid var(--sand);margin:30px 0}
+.dark{background:var(--navy);color:var(--paper)}
+.dark h2{color:var(--paper)}
+.dark .card{background:rgba(247,244,239,.05);border-color:rgba(247,244,239,.16);box-shadow:none}
+.dark .label{color:rgba(247,244,239,.55)}
+.dark p{color:rgba(247,244,239,.85)}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.pill.pass{background:#E3EFE6;color:var(--good)}
+.pill.partial{background:#F3E8CE;color:var(--warn)}
+.pill.fail{background:#F3DFDB;color:var(--bad)}
+.pill.unverified{background:#E9E9EC;color:var(--muted)}
+.pill.p0{background:var(--rust);color:#fff}
+.pill.p1{background:var(--beige);color:var(--rust-deep)}
+.pill.p2{background:#EEF1F5;color:var(--muted)}
+/* hero */
+.hero{min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--navy);color:var(--paper)}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px circle at 85% 15%,rgba(168,58,44,.24),transparent 65%),
+  radial-gradient(480px circle at 10% 90%,rgba(247,244,239,.07),transparent 60%);pointer-events:none}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(46px,8.4vw,96px);line-height:.98;letter-spacing:-.02em}
+.hero .sub{font-size:clamp(17px,2.2vw,22px);color:rgba(247,244,239,.82);max-width:660px;margin-top:20px}
+.stamp{position:absolute;top:28px;right:28px;border:2px solid var(--rust);color:var(--rust);border-radius:99px;padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transform:rotate(5deg);background:rgba(168,58,44,.08)}
+.meta-cards{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.mcard{background:rgba(247,244,239,.07);border:1px solid rgba(247,244,239,.2);border-radius:12px;padding:12px 20px}
+.mlabel{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.mval{font-size:14px;font-weight:600;color:var(--paper)}
+/* toc */
+.toc{position:sticky;top:0;z-index:40;background:rgba(247,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
+.toc-in{display:flex;gap:4px;overflow-x:auto;padding:11px 24px;max-width:1040px;margin:0 auto}
+.toc a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.toc a:hover{color:var(--rust);background:var(--beige)}
+/* timeline */
+.road{position:relative;padding-left:26px}
+.road::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--sand)}
+.road .step{position:relative;padding:0 0 26px 18px}
+.road .step::before{content:"";position:absolute;left:-24px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--rust)}
+.road .date{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--rust);text-transform:uppercase;margin-bottom:3px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:2px solid var(--sand)}
+td{padding:10px;border-bottom:1px solid var(--sand);vertical-align:top}
+tr:hover td{background:rgba(237,230,216,.35)}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--sand)}
+/* app cards */
+.app-card{border-left:4px solid var(--sand);padding-left:22px;margin-bottom:34px}
+.app-card.v-pass{border-left-color:var(--good)}
+.app-card.v-partial{border-left-color:var(--warn)}
+.app-card.v-fail{border-left-color:var(--bad)}
+.app-card.v-unverified{border-left-color:var(--muted)}
+.pm-read{background:var(--beige);color:var(--ink);border-radius:10px;padding:14px 18px;margin:12px 0;font-size:14.5px}
+.pm-read .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-deep);display:block;margin-bottom:4px}
+footer{background:var(--navy);color:rgba(247,244,239,.7);padding:48px 0;font-size:14px}
+footer a{color:var(--rust);text-decoration:none}
+@media print{.toc,.stamp{display:none}section{padding:30px 0}.hero{min-height:auto;padding:54px 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="stamp">Teardown · Dec 2026</div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+      <span style="background:var(--rust);color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:9px 18px;border-radius:99px;font-weight:500">Report</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,244,239,.85)">Privacy &amp; Ethics Teardown</span>
+    </div>
+    <h1>Tracked<span style="color:var(--rust)">.</span></h1>
+    <p class="sub display" style="font-style:italic">The business of your cycle.</p>
+    <p class="sub" style="font-size:16.5px;margin-top:14px">Ten female health apps, read against their FTC, state, and GDPR regulatory record from 2016 to 2026 &mdash; and a product point of view on what should ship next.</p>
+    <div class="meta-cards">
+      <div class="mcard"><p class="mlabel">Author</p><p class="mval">Navina Ganapathy Amuthan</p></div>
+      <div class="mcard"><p class="mlabel">Apps analyzed</p><p class="mval">10</p></div>
+      <div class="mcard"><p class="mlabel">Enforcement actions</p><p class="mval">3 + 1 precedent</p></div>
+      <div class="mcard"><p class="mlabel">Date</p><p class="mval">December 2026</p></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Document sections">
+  <div class="toc-in">
+    <a href="#summary">Summary</a>
+    <a href="#gap">Regulatory Gap</a>
+    <a href="#matrix">Matrix</a>
+    <a href="#teardowns">Teardowns</a>
+    <a href="#diagnosis">Diagnosis</a>
+    <a href="#pov">POV</a>
+    <a href="#method">Method</a>
+  </div>
+</nav>
+
+<section id="summary">
+  <div class="wrap">
+    <p class="eyebrow">01 &mdash; Executive Summary</p>
+    <h2>Only one of ten apps in this category is regulated the way the data it collects implies it should be.</h2>
+    <p class="lede">Ten companies built products that ask a user to log the most intimate data she generates. Only Natural Cycles is regulated like a medical device. The other nine are regulated like a shopping-list app &mdash; because the law most people assume covers them, HIPAA, doesn't.</p>
+
+    <div class="grid g4" style="margin-top:32px">
+      <div class="card"><p class="label">FDA-cleared as a medical device</p><p class="big">1 / 10</p><p style="font-size:13px;color:var(--muted)">Natural Cycles, Aug 2018</p></div>
+      <div class="card"><p class="label">Mozilla 2022 review, apps flagged</p><p class="big">18 / 25</p><p style="font-size:13px;color:var(--muted)">Only 2 passed</p></div>
+      <div class="card"><p class="label">FTC Health Breach penalties</p><p class="big">$1.7M+</p><p style="font-size:13px;color:var(--muted)">GoodRx $1.5M + Premom $200K</p></div>
+      <div class="card"><p class="label">Apps HIPAA actually covers</p><p class="big">0</p><p style="font-size:13px;color:var(--muted)">None are "covered entities"</p></div>
+    </div>
+
+    <p style="margin-top:32px">Flo Health, now valued at $1 billion with 80 million monthly active users, signed a Federal Trade Commission consent order in June 2021 after sharing pregnancy and health data with Facebook and Google while promising users it would not. Premom, built by Easy Healthcare Corporation, paid $200,000 in May 2023 in the second case ever brought under the FTC's Health Breach Notification Rule, for sending fertility data to Google and to advertising firms based in China. Glow, the company behind Glow and Eve by Glow, settled with the California Attorney General in September 2020 over security flaws that let any user view another user's private health entries. GoodRx &mdash; not a period tracker, but the case both Flo and Premom were later measured against &mdash; paid $1.5 million in February 2023, the FTC's first-ever Health Breach Notification Rule case.</p>
+    <p>The overturning of <em>Roe v. Wade</em> in June 2022 converted this from a privacy problem into a legal-exposure problem. Flo launched an "Anonymous Mode" that strips every identifier from an account. Clue, built in Berlin and governed by German and EU law, states publicly it would not comply with a US subpoena for a user's health data. Washington and Connecticut passed state laws closing part of the gap Congress hasn't touched.</p>
+    <p>The pattern underneath it all is structural, not a few bad actors: a free-tier app monetizes attention and data; a regulator shows up years later with one real statutory tool; a founder signs a consent order and keeps the company. Section 6 treats that as the actual problem to solve.</p>
+  </div>
+</section>
+
+<section id="gap" class="dark">
+  <div class="wrap">
+    <p class="eyebrow">02 &mdash; The Regulatory Gap</p>
+    <h2>HIPAA protects data held by your doctor. It says nothing about data you type into an app.</h2>
+    <p class="max" style="color:rgba(247,244,239,.85)">HIPAA covers "covered entities" &mdash; hospitals, insurers, clearinghouses &mdash; and their business associates. A period-tracking app downloaded directly from the App Store is none of those things. Into that gap steps the FTC's Health Breach Notification Rule, barely used for a decade, until three cases in three years turned it into the category's real enforcement mechanism.</p>
+
+    <div class="road" style="margin-top:40px">
+      <div class="step"><p class="date">1996</p><h3 style="color:var(--paper)">HIPAA enacted</h3><p style="color:rgba(247,244,239,.75)">Covers providers, insurers, clearinghouses &mdash; not consumer apps.</p></div>
+      <div class="step"><p class="date">Jun 2021</p><h3 style="color:var(--paper)">FTC v. Flo Health</h3><p style="color:rgba(247,244,239,.75)">Consent order for sharing pregnancy data with Facebook/Google. No fine &mdash; structural remedies instead.</p></div>
+      <div class="step"><p class="date">Feb 2023</p><h3 style="color:var(--paper)">FTC v. GoodRx</h3><p style="color:rgba(247,244,239,.75)">First-ever Health Breach Notification Rule case. $1.5M penalty, permanent ad-sharing ban, separate $32M class action.</p></div>
+      <div class="step"><p class="date">May 2023</p><h3 style="color:var(--paper)">FTC v. Premom</h3><p style="color:rgba(247,244,239,.75)">Second-ever HBNR case. $200K penalty for sharing fertility data with Google and China-based ad firms.</p></div>
+      <div class="step"><p class="date">Mar 2024</p><h3 style="color:var(--paper)">Washington My Health My Data Act</h3><p style="color:rgba(247,244,239,.75)">Bans health-data sale without signed authorization; bans geofencing reproductive-health clinics; grants deletion rights.</p></div>
+      <div class="step"><p class="date">Jul 2024</p><h3 style="color:var(--paper)">FTC's amended HBNR takes effect</h3><p style="color:rgba(247,244,239,.75)">Explicitly clarifies coverage of fertility/sexual-health apps aggregating data from multiple sources.</p></div>
+    </div>
+
+    <p class="rule" style="border-color:rgba(247,244,239,.2)"></p>
+    <p style="color:rgba(247,244,239,.85)">The European Union offers the clearest contrast: under GDPR, health data is a "special category" requiring explicit consent by default, and a company domiciled in the EU &mdash; like Clue, in Berlin &mdash; answers to EU and German courts, not American ones. That jurisdictional fact does real work in how one company in this report talks about US legal risk.</p>
+  </div>
+</section>
+
+<section id="matrix">
+  <div class="wrap">
+    <p class="eyebrow">03 &mdash; Comparative Matrix</p>
+    <h2>Ten products, one regulatory story each.</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>App</th><th>Model</th><th>Exposure</th><th>Headline incident</th><th>Verdict</th></tr>
+        <tr><td><strong>Flo</strong></td><td>Freemium, ~80M MAU</td><td>Not HIPAA-covered</td><td>Shared pregnancy data w/ Facebook &amp; Google, 2016&ndash;19</td><td><span class="pill partial">Partial</span></td></tr>
+        <tr><td><strong>Clue</strong></td><td>Freemium, 15M+ users</td><td>GDPR (EU)</td><td>None found</td><td><span class="pill pass">Pass</span></td></tr>
+        <tr><td><strong>Ovia Health</strong></td><td>B2B2C, ~10M covered lives</td><td>Not HIPAA-covered</td><td>Employers viewed aggregated reproductive-health data</td><td><span class="pill fail">Fail</span></td></tr>
+        <tr><td><strong>Natural Cycles</strong></td><td>Subscription</td><td>FDA Class II cleared</td><td>None found</td><td><span class="pill pass">Pass</span></td></tr>
+        <tr><td><strong>Spot On</strong></td><td>Free, nonprofit</td><td>Not HIPAA-covered</td><td>In-app browser leaked tracking data (AB Tasty)</td><td><span class="pill partial">Partial</span></td></tr>
+        <tr><td><strong>Glow / Eve</strong></td><td>Freemium</td><td>Not HIPAA-covered</td><td>Account-linking &amp; password-reset flaws exposed health logs</td><td><span class="pill fail">Fail</span></td></tr>
+        <tr><td><strong>Premom</strong></td><td>Free, ad-supported</td><td>Not HIPAA-covered</td><td>Shared fertility data w/ Google &amp; China-based ad firms</td><td><span class="pill fail">Fail</span></td></tr>
+        <tr><td><strong>Apple Health</strong></td><td>Bundled OS feature</td><td>Not HIPAA-covered</td><td>None found</td><td><span class="pill pass">Pass</span></td></tr>
+        <tr><td><strong>Samsung Health</strong></td><td>Bundled OS feature</td><td>Not HIPAA-covered</td><td>Reported 2026 AI-training consent prompt</td><td><span class="pill unverified">Unverified</span></td></tr>
+        <tr><td><strong>Oura Ring</strong></td><td>Hardware + subscription</td><td>Not HIPAA-covered</td><td>None found</td><td><span class="pill pass">Pass</span></td></tr>
+      </table>
+    </div>
+    <p style="margin-top:16px;font-size:13.5px;color:var(--muted)">Full matrix with regulatory timeline: <a href="./data/comparative-matrix.md" style="color:var(--rust)">data/comparative-matrix.md</a></p>
+  </div>
+</section>
+
+<section id="teardowns" class="dark">
+  <div class="wrap">
+    <p class="eyebrow">04 &mdash; Per-App Teardowns</p>
+    <h2>Same template, every app. No listicle creep.</h2>
+
+    <div class="app-card v-partial">
+      <span class="pill partial">Partial</span>
+      <h3 style="color:var(--paper)">Flo</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Flo turned a promise of confidentiality into an advertising pipeline, then had to sign a federal order to stop.</strong> ~80M MAU (Aug 2026), $1B valuation (2024). Not HIPAA-covered. The FTC's complaint (Jan 2021, finalized Jun 2021) found Flo shared app-event data &mdash; including a pregnancy-indicated flag &mdash; with Facebook, Google, and analytics/marketing firms despite promising confidentiality.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>Analytics SDKs ship with default event-sharing on, and the growth team optimizing conversion funnels was never in the room with the team writing the privacy policy.</div>
+      <p style="color:rgba(247,244,239,.85)">No fine; required consent overhaul, independent privacy review, third-party data destruction. Shipped "Anonymous Mode" Sept 14, 2022, post-<em>Dobbs</em>. Still flagged in Mozilla's 2022 review.</p>
+    </div>
+
+    <div class="app-card v-pass">
+      <span class="pill pass">Pass</span>
+      <h3 style="color:var(--paper)">Clue</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Clue built its trust story out of a courthouse, not a feature.</strong> BioWink GmbH, Berlin. 15M+ users, 180 countries, ~$10M total funding. GDPR-governed as EU special-category health data.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>Jurisdiction functioned as a product decision, not a side effect &mdash; no US-domiciled competitor can credibly make the same subpoena-refusal claim.</div>
+      <p style="color:rgba(247,244,239,.85)">No documented FTC action, state enforcement, or Mozilla failure found. Public stance: would not comply with US subpoenas for health data. Caveat: "pass" reflects no violation found in this research, not an independent audit &mdash; Clue did not appear among Mozilla's 2022 passing apps either.</p>
+    </div>
+
+    <div class="app-card v-fail">
+      <span class="pill fail">Fail</span>
+      <h3 style="color:var(--paper)">Ovia Health</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Ovia Health's privacy problem was never the app &mdash; it was who was allowed to buy the aggregate view.</strong> Acquired by Labcorp, 2021. B2B2C via employer/insurer contracts, ~10M covered lives.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>The clearest case of a business model creating a blind spot the enforcement regime doesn't reach &mdash; B2B2C routes the same sensitivity through a contractual relationship neither HIPAA nor the FTC's consumer cases were built to examine.</div>
+      <p style="color:rgba(247,244,239,.85)">A Washington Post investigation (Apr 10, 2019) found employers could view aggregated data &mdash; high-risk pregnancies, preterm births, return-to-work timing &mdash; reportedly identifiable by elimination at small employers. No enforcement action found.</p>
+    </div>
+
+    <div class="app-card v-pass">
+      <span class="pill pass">Pass</span>
+      <h3 style="color:var(--paper)">Natural Cycles</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Natural Cycles is the one company in this report that chose to be regulated.</strong> Natural Cycles Nordic AB, Sweden. FDA De Novo Class II clearance, Aug 2018 &mdash; the only medical-device-classified product in this set.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>Voluntary medical-device classification usually looks like a cost center to avoid. Here it's the core trust asset &mdash; a clinical-grade claim no competitor sought.</div>
+      <p style="color:rgba(247,244,239,.85)">No documented incident found. One of only two apps (with Euki) to pass Mozilla's 2022 review. The strongest verdict in this report, earned through regulatory posture rather than retrofitted after an incident.</p>
+    </div>
+
+    <div class="app-card v-partial">
+      <span class="pill partial">Partial</span>
+      <h3 style="color:var(--paper)">Spot On</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Spot On shows a nonprofit mission doesn't exempt a product from the ad-tech stack it builds on.</strong> Planned Parenthood Federation of America. Free, no advertising-driven business model.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>Motive-free failure is still failure &mdash; no revenue incentive to blame, just an unaudited analytics SDK in an in-app browser.</div>
+      <p style="color:rgba(247,244,239,.85)">Mozilla's 2022 hands-on testing found the in-app browser leaked tracking data to Planned Parenthood's site via AB Tasty analytics. Scored 5/10. No regulatory action.</p>
+    </div>
+
+    <div class="app-card v-fail">
+      <span class="pill fail">Fail</span>
+      <h3 style="color:var(--paper)">Glow / Eve</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Glow's failure was found by outside researchers, in a product that let any user see another's private health entries.</strong> Consumer Reports (2016) identified an account-linking exposure flaw and a password-reset takeover bug.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>Not a data-sharing failure like Flo's &mdash; a basic application-security defect in a product handling the most sensitive data category a consumer app can collect.</div>
+      <p style="color:rgba(247,244,239,.85)">California AG settlement, Sept 2020, addressing design failures from ~2013&ndash;2016. A four-year gap between flaw and settlement is itself a finding about how slowly this category's accountability mechanism moves.</p>
+    </div>
+
+    <div class="app-card v-fail">
+      <span class="pill fail">Fail</span>
+      <h3 style="color:var(--paper)">Premom</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Premom shared fertility data with Chinese ad-tech firms until the FTC's second-ever Health Breach Notification Rule case stopped it.</strong> Easy Healthcare Corp. Free, ad-supported.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>An ad-only business model has a direct incentive to maximize data value per session &mdash; commodity ad-attribution SDKs, no data-governance gate on vendor selection.</div>
+      <p style="color:rgba(247,244,239,.85)">FTC + CT/OR/DC settlement (May 17, 2023): shared data with Google, AppsFlyer, Umeng. $200K total penalty. Barred from ad-sharing health data going forward.</p>
+    </div>
+
+    <div class="app-card v-pass">
+      <span class="pill pass">Pass</span>
+      <h3 style="color:var(--paper)">Apple Health &mdash; Cycle Tracking</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Apple's cycle-tracking feature is designed around the assumption that Apple itself should never see the data.</strong> Bundled in iOS 13 (2019), no separate monetization.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>When the platform owner's business model doesn't require monetizing the data, the cheapest fix is architectural: build so there's nothing to subpoena, rather than a consent flow to govern data you'll hold anyway.</div>
+      <p style="color:rgba(247,244,239,.85)">On-device storage, end-to-end encrypted iCloud sync Apple itself cannot decrypt. No documented incident found. Not HIPAA-covered &mdash; Apple isn't a covered entity here.</p>
+    </div>
+
+    <div class="app-card v-unverified">
+      <span class="pill unverified">Unverified / Partial</span>
+      <h3 style="color:var(--paper)">Samsung Health</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Samsung Health's own privacy documentation names the exact data category this report is about.</strong> Explicitly lists "reproductive/sexual health information" as a collected category.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>Naming a sensitive category is defensible compliance practice &mdash; it doesn't answer who else can access it once collected, and under what governance.</div>
+      <p style="color:rgba(247,244,239,.85)">2026 reporting on an AI-training consent prompt covering cycle data could not be independently verified beyond initial coverage in this research pass. Treat as a developing claim.</p>
+    </div>
+
+    <div class="app-card v-pass">
+      <span class="pill pass">Pass</span>
+      <h3 style="color:var(--paper)">Oura Ring</h3>
+      <p style="color:rgba(247,244,239,.85)"><strong>Oura's role is almost entirely about what it refuses to receive, not what it collects.</strong> Hardware + subscription. 2022 Businesswire-announced integration: one-way, consent-gated export into Natural Cycles only.</p>
+      <div class="pm-read"><span class="lbl">PM read</span>A small but instructive data-minimization pattern: scoped narrowly enough (export only, one named FDA-cleared partner, user-initiated) to avoid becoming a second entry point for broad third-party sharing.</div>
+      <p style="color:rgba(247,244,239,.85)">No documented incident found. Verdict applies to this specific integration only &mdash; broader Oura practices are outside this report's scope.</p>
+    </div>
+  </div>
+</section>
+
+<section id="diagnosis">
+  <div class="wrap">
+    <p class="eyebrow">05 &mdash; Cross-Cutting Diagnosis</p>
+    <h2>Four patterns no single app's story makes visible alone.</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Jurisdiction is a product feature now</h3>
+        <p style="font-size:14.5px">Clue's entire trust advantage over Flo isn't a feature difference &mdash; it's that German courts, not American ones, decide disclosure. Where you incorporate is now as load-bearing to trust as what you build.</p>
+      </div>
+      <div class="card">
+        <h3>B2B2C is the enforcement blind spot</h3>
+        <p style="font-size:14.5px">Every FTC action here targeted direct-to-consumer ad-sharing. Ovia's employer-licensed aggregate dashboard never appears in that pattern &mdash; not because the risk is smaller, but because almost nobody is looking at it.</p>
+      </div>
+      <div class="card">
+        <h3>Consent theater and SDK defaults</h3>
+        <p style="font-size:14.5px">Flo, Premom, and Glow are three different technical failures sharing one root cause: a standard third-party integration shipped without anyone asking what sensitive data it actually exposes.</p>
+      </div>
+      <div class="card">
+        <h3>External constraint, not virtue, explains the passes</h3>
+        <p style="font-size:14.5px">Natural Cycles sought FDA clearance. Apple inherited device-level encryption from an unrelated company principle. Clue is EU-domiciled by accident of HQ location. Voluntary good behavior hasn't been this category's reliable mechanism &mdash; regulation and architecture have.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pov" class="dark">
+  <div class="wrap">
+    <p class="eyebrow">06 &mdash; Point of View: What I'd Ship</p>
+    <h2>If I inherited one of these products tomorrow &mdash; not Natural Cycles &mdash; here's the roadmap.</h2>
+    <p class="max" style="color:rgba(247,244,239,.85)">This category's failures haven't come from insufficient privacy policies &mdash; GoodRx, Flo, and Premom all had ones promising exactly what they didn't do. The gap is between policy and what SDKs, employer dashboards, and vendors actually did, and no single role owned closing it.</p>
+
+    <div class="road" style="margin-top:36px">
+      <div class="step"><span class="pill p0">P0</span><h3 style="color:var(--paper);margin-top:8px">Anonymous-by-default accounts</h3><p style="color:rgba(247,244,239,.75)">Identifier-stripped as the default tier for new signups, not an opt-in discovered after a crisis. Prevents the exact harm Flo's 2022 Anonymous Mode retrofitted.</p></div>
+      <div class="step"><span class="pill p0">P0</span><h3 style="color:var(--paper);margin-top:8px">SDK &amp; vendor data-classification gate</h3><p style="color:rgba(247,244,239,.75)">No third-party SDK ships without sign-off on what health-adjacent data it receives. Prevents Flo's 2021 and Premom's 2023 violations directly.</p></div>
+      <div class="step"><span class="pill p1">P1</span><h3 style="color:var(--paper);margin-top:8px">Minimum-cohort-size enforcement</h3><p style="color:rgba(247,244,239,.75)">Enforced in code, not policy, on any aggregate or employer-facing dashboard. Prevents Ovia Health's re-identification risk.</p></div>
+      <div class="step"><span class="pill p1">P1</span><h3 style="color:var(--paper);margin-top:8px">Fintech-grade auth penetration testing</h3><p style="color:rgba(247,244,239,.75)">On every release touching account-linking or password reset. Prevents Glow's 2016&ndash;2020 failure class.</p></div>
+      <div class="step"><span class="pill p2">P2</span><h3 style="color:var(--paper);margin-top:8px">Public jurisdiction &amp; subpoena-response policy</h3><p style="color:rgba(247,244,239,.75)">Modeled on Clue's public stance. Doesn't change jurisdiction, but ends the ambiguity users are left to guess at.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:36px;background:rgba(247,244,239,.06);border-color:rgba(247,244,239,.18)">
+      <p class="label" style="color:rgba(247,244,239,.6)">The one feature that should become the standard</p>
+      <p style="color:var(--paper);font-size:16px">Washington's My Health My Data Act deletion right, implemented as a real one-tap feature &mdash; not the legal minimum, but Clue's actual discipline of treating a user's ability to leave with nothing left behind as a core feature, not a compliance checkbox three menus deep.</p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <p class="eyebrow">07 &mdash; Methodology &amp; Limitations</p>
+    <h2>What counts as a documented incident here.</h2>
+    <p class="max">Only three source types: a named regulatory action (FTC, state AG), Mozilla Foundation's <em>Privacy Not Included</em> review, or a named investigative report from an established publication. Where a claim traces to a single piece of secondary reporting &mdash; Samsung Health's 2026 AI-training prompt &mdash; this report says so explicitly rather than presenting it as settled fact. No claim is made about any company's current, undisclosed practices.</p>
+    <p class="max">The ten products were selected to span the category's structural variation, not to maximize incident count. Competitors with similar profiles &mdash; Maya, Period Calendar, Stardust &mdash; were not independently re-researched here and would be reasonable additions to a future revision.</p>
+    <p style="margin-top:20px"><a href="./REPORT.md" style="color:var(--rust);font-weight:600">Read the full Markdown report &rarr;</a> &nbsp;&middot;&nbsp; <a href="./sources.md" style="color:var(--rust);font-weight:600">Full citation ledger &rarr;</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built by <a href="https://navinaamuthan.vercel.app">Navina Ganapathy Amuthan</a> &middot; MSc Computer Science (Intelligent Systems), Trinity College Dublin</p>
+    <p style="margin-top:6px"><a href="https://linkedin.com/in/navinagamuthan">LinkedIn</a> &middot; <a href="https://github.com/navinaamuthan">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
